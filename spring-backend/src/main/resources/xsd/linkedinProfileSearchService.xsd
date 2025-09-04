@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://myproject.com/linkedin/soap"
+           targetNamespace="http://myproject.com/linkedin/soap"
+           elementFormDefault="qualified">
+
+    <xs:element name="SearchProfilesRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="searchTerm" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SearchProfilesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serviceType" type="xs:string"/>
+                <xs:element name="resultCount" type="xs:integer"/>
+                <xs:element name="searchTerm" type="xs:string"/>
+                <xs:element name="xmlGenerated" type="xs:string"/>
+                <xs:element name="results" type="tns:ProfileResultsType"/>
+                <xs:element name="timestamp" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="ProfileResultsType">
+        <xs:sequence>
+            <xs:element name="profile" type="tns:ProfileType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ProfileType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="fullName" type="xs:string"/>
+            <xs:element name="headline" type="xs:string"/>
+            <xs:element name="company" type="xs:string"/>
+            <xs:element name="location" type="xs:string"/>
+            <xs:element name="industry" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="ServiceFault">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="xs:int"/>
+                <xs:element name="errors" type="tns:ErrorsType" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="ErrorsType">
+        <xs:sequence>
+            <xs:element name="error" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://myproject.com/linkedin/schema"
+           xmlns:linkedin="http://myproject.com/linkedin/schema"
+           elementFormDefault="qualified">
+
+    <!-- LinkedIn Profile Schema -->
+    <xs:element name="linkedinProfile" type="linkedin:ProfileType"/>
+
+    <xs:complexType name="ProfileType">
+        <xs:sequence>
+            <xs:element name="fullName" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="headline" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="company" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="location" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="industry" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="profileUrl" type="xs:anyURI" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="skills" type="linkedin:SkillsType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="experience" type="linkedin:ExperienceType" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="education" type="linkedin:EducationType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="optional"/>
+        <xs:attribute name="createdAt" type="xs:dateTime" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="SkillsType">
+        <xs:sequence>
+            <xs:element name="skill" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ExperienceType">
+        <xs:sequence>
+            <xs:element name="title" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="company" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="startDate" type="xs:date" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="endDate" type="xs:date" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="description" type="xs:string" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="EducationType">
+        <xs:sequence>
+            <xs:element name="institution" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="degree" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="fieldOfStudy" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="startYear" type="xs:gYear" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="endYear" type="xs:gYear" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Constraints -->
+    <xs:simpleType name="NameType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="100"/>
+            <xs:pattern value="[A-Za-z\s\-']+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="URLType">
+        <xs:restriction base="xs:anyURI">
+            <xs:pattern value="https?://.*"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema> 

@@ -1,0 +1,8 @@
+element linkedinProfile {
+  element fullName { text },
+  element headline { text },
+  element company { text },
+  element location { text },
+  element profileUrl { text },
+  element industry { text }?
+}

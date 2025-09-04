@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+
+    <start>
+        <ref name="linkedinProfile"/>
+    </start>
+
+    <!-- LinkedIn Profile Schema -->
+    <define name="linkedinProfile">
+        <element name="linkedinProfile">
+            <ref name="profileType"/>
+        </element>
+    </define>
+
+    <define name="profileType">
+        <element name="fullName">
+            <ref name="nameType"/>
+        </element>
+        <element name="headline">
+            <ref name="stringType"/>
+        </element>
+        <element name="company">
+            <ref name="stringType"/>
+        </element>
+        <element name="location">
+            <ref name="stringType"/>
+        </element>
+        <optional>
+            <element name="industry">
+                <ref name="stringType"/>
+            </element>
+        </optional>
+        <element name="profileUrl">
+            <ref name="urlType"/>
+        </element>
+        <optional>
+            <ref name="skillsType"/>
+        </optional>
+        <zeroOrMore>
+            <ref name="experienceType"/>
+        </zeroOrMore>
+        <zeroOrMore>
+            <ref name="educationType"/>
+        </zeroOrMore>
+        <optional>
+            <attribute name="id">
+                <data type="ID"/>
+            </attribute>
+        </optional>
+        <optional>
+            <attribute name="createdAt">
+                <data type="dateTime"/>
+            </attribute>
+        </optional>
+    </define>
+
+    <define name="skillsType">
+        <element name="skills">
+            <oneOrMore>
+                <element name="skill">
+                    <ref name="stringType"/>
+                </element>
+            </oneOrMore>
+        </element>
+    </define>
+
+    <define name="experienceType">
+        <element name="experience">
+            <element name="title">
+                <ref name="stringType"/>
+            </element>
+            <element name="company">
+                <ref name="stringType"/>
+            </element>
+            <element name="startDate">
+                <data type="date"/>
+            </element>
+            <optional>
+                <element name="endDate">
+                    <data type="date"/>
+                </element>
+            </optional>
+            <optional>
+                <element name="description">
+                    <ref name="stringType"/>
+                </element>
+            </optional>
+        </element>
+    </define>
+
+    <define name="educationType">
+        <element name="education">
+            <element name="institution">
+                <ref name="stringType"/>
+            </element>
+            <element name="degree">
+                <ref name="stringType"/>
+            </element>
+            <optional>
+                <element name="fieldOfStudy">
+                    <ref name="stringType"/>
+                </element>
+            </optional>
+            <element name="startYear">
+                <data type="gYear"/>
+            </element>
+            <optional>
+                <element name="endYear">
+                    <data type="gYear"/>
+                </element>
+            </optional>
+        </element>
+    </define>
+
+    <!-- Data Types -->
+    <define name="stringType">
+        <data type="string">
+            <param name="minLength">1</param>
+            <param name="maxLength">500</param>
+        </data>
+    </define>
+
+    <define name="nameType">
+        <data type="string">
+            <param name="minLength">1</param>
+            <param name="maxLength">100</param>
+            <param name="pattern">[A-Za-z\s\-']+</param>
+        </data>
+    </define>
+
+    <define name="urlType">
+        <data type="anyURI">
+            <param name="pattern">https?://.*</param>
+        </data>
+    </define>
+
+</grammar> 
