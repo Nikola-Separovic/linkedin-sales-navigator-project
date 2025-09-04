@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: linkedin-sales-navigator-backend
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5433/linkedin_sales_navigator
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+  
+  web-services:
+    servlet:
+      load-on-startup: 1
+    path: /ws
+  
+  security:
+    user:
+      name: admin
+      password: admin123
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.myproject.linkedin: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.ws: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.mvc.method.annotation: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# JWT Configuration
+jwt:
+  secret: mySecretKeyForLinkedInSalesNavigatorProject2024WithProperLengthForHS512Algorithm
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+# LinkedIn Sales Navigator API Configuration
+linkedin:
+  api:
+    base-url: https://rapidapi.com/mgujjargamingm/api/linkedin-sales-navigator-no-cookies-required
+    endpoint: /playground/apiendpoint_a94e0236-1edb-48da-8859-d1369703a563
+
+# RapidAPI Configuration for Uselessfacts API
+rapidapi:
+  host: linkedin-sales-navigator-no-cookies-required.p.rapidapi.com
+  key: "a462c320b3mshfbcdc04d8a3a06bp1dd5f8jsn68976ada37a4"
+  uselessfacts:
+    endpoint: /uselessfacts
+
+# XML-RPC Configuration
+xmlrpc:
+  server:
+    port: 8081
+    enabled: true
+
+# SOAP Configuration
+soap:
+  namespace: http://myproject.com/linkedin/soap
+  enabled: true 
