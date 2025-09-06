@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Sales Navigator - API Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0077b5 0%, #004471 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        
+        .section h2 {
+            color: #0077b5;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0077b5;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #0077b5 0%, #004471 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0077b5;
+        }
+        
+        .result h4 {
+            color: #0077b5;
+            margin-bottom: 10px;
+        }
+        
+        .result pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        
+        .status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card h3 {
+            color: #0077b5;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 LinkedIn Sales Navigator</h1>
+            <p>API Testing Dashboard - Backend Status: <span id="backendStatus" class="status">Checking...</span></p>
+        </div>
+        
+        <div class="content">
+            <!-- Authentication Section -->
+            <div class="section">
+                <h2>🔐 Authentication</h2>
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" value="admin" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" value="admin123" placeholder="Enter password">
+                </div>
+                <button onclick="login()">Login</button>
+                <div id="loginResult" class="result" style="display: none;"></div>
+            </div>
+            
+            <!-- REST API Testing -->
+            <div class="section">
+                <h2>🌐 REST API Testing</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Get All Profiles</h3>
+                        <button onclick="getProfiles()">Fetch Profiles</button>
+                        <div id="profilesResult" class="result" style="display: none;"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Get All Jobs</h3>
+                        <button onclick="getJobs()">Fetch Jobs</button>
+                        <div id="jobsResult" class="result" style="display: none;"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Get All Leads</h3>
+                        <button onclick="getLeads()">Fetch Leads</button>
+                        <div id="leadsResult" class="result" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- XML Validation Testing -->
+            <div class="section">
+                <h2>📄 XML Validation Testing</h2>
+                <div class="form-group">
+                    <label for="xmlContent">XML Content:</label>
+                    <textarea id="xmlContent" rows="8" placeholder="Enter XML content to validate"><?xml version="1.0" encoding="UTF-8"?>
+<linkedinProfile>
+    <fullName>John Doe</fullName>
+    <headline>Software Engineer</headline>
+    <company>Tech Corp</company>
+    <location>New York, NY</location>
+    <profileUrl>https://linkedin.com/in/johndoe</profileUrl>
+</linkedinProfile></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="validationType">Validation Type:</label>
+                    <select id="validationType">
+                        <option value="XSD">XSD Schema Validation</option>
+                        <option value="RNG">RelaxNG Validation</option>
+                        <option value="JAXB">JAXB Validation</option>
+                    </select>
+                </div>
+                <button onclick="validateXml()">Validate XML</button>
+                <div id="validationResult" class="result" style="display: none;"></div>
+            </div>
+            
+            <!-- SOAP Service Testing -->
+            <div class="section">
+                <h2>🔌 SOAP Service Testing (LinkedIn Profiles)</h2>
+                <div class="form-group">
+                    <label for="searchTerm">Search Term:</label>
+                    <input type="text" id="searchTerm" value="engineer" placeholder="Enter search term">
+                </div>
+                <button onclick="callSoapService()">Search LinkedIn Profiles</button>
+                <div id="soapResult" class="result" style="display: none;"></div>
+            </div>
+            
+            <!-- Temperature Service Testing -->
+            <div class="section">
+                <h2>🌡️ Temperature Service Testing</h2>
+                <div class="form-group">
+                    <label for="cityName">City Name:</label>
+                    <input type="text" id="cityName" value="Zagreb" placeholder="Enter city name">
+                </div>
+                <button onclick="getTemperature()">Get Temperature</button>
+                <div id="temperatureResult" class="result" style="display: none;"></div>
+            </div>
+            
+            <!-- LinkedIn Profile Management Testing -->
+            <div class="section">
+                <h2>💼 LinkedIn Profile Management Testing</h2>
+                <div class="form-group">
+                    <label for="profileFullName">Full Name:</label>
+                    <input type="text" id="profileFullName" value="John Doe" placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="profileHeadline">Headline:</label>
+                    <input type="text" id="profileHeadline" value="Software Engineer" placeholder="Enter headline">
+                </div>
+                <div class="form-group">
+                    <label for="profileCompany">Company:</label>
+                    <input type="text" id="profileCompany" value="Tech Corp" placeholder="Enter company">
+                </div>
+                <div class="form-group">
+                    <label for="profileLocation">Location:</label>
+                    <input type="text" id="profileLocation" value="New York, NY" placeholder="Enter location">
+                </div>
+                <div class="form-group">
+                    <label for="profileIndustry">Industry:</label>
+                    <input type="text" id="profileIndustry" value="Technology" placeholder="Enter industry">
+                </div>
+                <div class="form-group">
+                    <label for="profileUrl">Profile URL:</label>
+                    <input type="text" id="profileUrl" value="https://linkedin.com/in/johndoe" placeholder="Enter profile URL">
+                </div>
+                <button onclick="createLinkedInProfile()">Create LinkedIn Profile</button>
+                <button onclick="getAllLinkedInProfiles()">Get All LinkedIn Profiles</button>
+                <div id="linkedinProfileResult" class="result" style="display: none;"></div>
+            </div>
+            
+            <!-- Fact Management Testing -->
+            <div class="section">
+                <h2>📚 Fact Management Testing</h2>
+                <div class="form-group">
+                    <label for="factText">Fact Text:</label>
+                    <textarea id="factText" rows="4" placeholder="Enter fact text">Facetious and abstemious contain all the vowels in the correct order.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="factSource">Source:</label>
+                    <input type="text" id="factSource" value="djtech.net" placeholder="Enter fact source">
+                </div>
+                <div class="form-group">
+                    <label for="factLanguage">Language:</label>
+                    <input type="text" id="factLanguage" value="en" placeholder="Enter language code">
+                </div>
+                <button onclick="createFact()">Create Fact</button>
+                <button onclick="getRandomFact()">Get Random Fact from API</button>
+                <button onclick="getAllFacts()">Get All Facts</button>
+                <div id="factResult" class="result" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+                    let authToken = '';
+                    const API_BASE = 'http://localhost:8080/api';
+                    
+                    // Check backend status on page load
+        window.onload = function() {
+            checkBackendStatus();
+        };
+        
+        async function checkBackendStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const statusElement = document.getElementById('backendStatus');
+                if (response.ok) {
+                    statusElement.textContent = 'Online';
+                    statusElement.className = 'status success';
+                } else {
+                    statusElement.textContent = 'Error';
+                    statusElement.className = 'status error';
+                }
+            } catch (error) {
+                document.getElementById('backendStatus').textContent = 'Offline';
+                document.getElementById('backendStatus').className = 'status error';
+            }
+        }
+        
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const result = await response.json();
+                const resultDiv = document.getElementById('loginResult');
+                
+                if (response.ok) {
+                    authToken = result.accessToken;
+                    resultDiv.innerHTML = `
+                        <h4>✅ Login Successful!</h4>
+                        <p><strong>Access Token:</strong> ${result.accessToken.substring(0, 50)}...</p>
+                        <p><strong>Refresh Token:</strong> ${result.refreshToken.substring(0, 50)}...</p>
+                    `;
+                    resultDiv.style.display = 'block';
+                } else {
+                    resultDiv.innerHTML = `
+                        <h4>❌ Login Failed</h4>
+                        <p>${result.message || 'Unknown error'}</p>
+                    `;
+                    resultDiv.style.display = 'block';
+                }
+            } catch (error) {
+                showError('loginResult', 'Network error: ' + error.message);
+            }
+        }
+        
+        async function getProfiles() {
+            try {
+                const response = await fetch(`${API_BASE}/v1/profiles`, {
+                    headers: getAuthHeaders()
+                });
+                const result = await response.json();
+                showResult('profilesResult', 'Profiles Retrieved', result);
+            } catch (error) {
+                showError('profilesResult', error.message);
+            }
+        }
+        
+        async function getJobs() {
+            try {
+                const response = await fetch(`${API_BASE}/v1/jobs`, {
+                    headers: getAuthHeaders()
+                });
+                const result = await response.json();
+                showResult('jobsResult', 'Jobs Retrieved', result);
+            } catch (error) {
+                showError('jobsResult', error.message);
+            }
+        }
+        
+        async function getLeads() {
+            try {
+                const response = await fetch(`${API_BASE}/v1/leads`, {
+                    headers: getAuthHeaders()
+                });
+                const result = await response.json();
+                showResult('leadsResult', 'Leads Retrieved', result);
+            } catch (error) {
+                showError('leadsResult', error.message);
+            }
+        }
+        
+        async function validateXml() {
+            const xmlContent = document.getElementById('xmlContent').value;
+            const validationType = document.getElementById('validationType').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/v1/validation/${validationType.toLowerCase()}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/xml',
+                        ...getAuthHeaders()
+                    },
+                    body: xmlContent
+                });
+                
+                const result = await response.json();
+                showResult('validationResult', `XML Validation (${validationType})`, result);
+            } catch (error) {
+                showError('validationResult', error.message);
+            }
+        }
+        
+        async function callSoapService() {
+            const searchTerm = document.getElementById('searchTerm').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/v1/soap/search`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...getAuthHeaders()
+                    },
+                    body: JSON.stringify({ searchTerm })
+                });
+                
+                const result = await response.json();
+                showResult('soapResult', 'SOAP Service Response', result);
+            } catch (error) {
+                showError('soapResult', error.message);
+            }
+        }
+        
+        async function getTemperature() {
+            const cityName = document.getElementById('cityName').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/v1/xmlrpc/temperature?city=${encodeURIComponent(cityName)}`);
+                const result = await response.json();
+                showResult('temperatureResult', 'Temperature Data', result);
+            } catch (error) {
+                showError('temperatureResult', error.message);
+            }
+        }
+        
+        async function createFact() {
+            const factText = document.getElementById('factText').value;
+            const factSource = document.getElementById('factSource').value;
+            const factLanguage = document.getElementById('factLanguage').value;
+
+            if (!factText || !factSource || !factLanguage) {
+                showError('factResult', 'Please fill in all required fields (Text, Source, Language)');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/facts`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...getAuthHeaders()
+                    },
+                    body: JSON.stringify({
+                        text: factText,
+                        source: factSource,
+                        language: factLanguage,
+                        sourceUrl: '', // Optional
+                        permalink: '', // Optional
+                        xmlContent: `<fact><text>${factText}</text><source>${factSource}</source><language>${factLanguage}</language></fact>`
+                    })
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showResult('factResult', 'Fact Created Successfully', result);
+                } else {
+                    const errorData = await response.json();
+                    showError('factResult', `Failed to create fact: ${errorData.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                showError('factResult', error.message);
+            }
+        }
+
+        async function getRandomFact() {
+            try {
+                const response = await fetch(`${API_BASE}/v1/facts/random`);
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showResult('factResult', 'Random Fact from API', result);
+                } else {
+                    const errorData = await response.json();
+                    showError('factResult', `Failed to get random fact: ${errorData.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                showError('factResult', error.message);
+            }
+        }
+
+        async function getAllFacts() {
+            try {
+                const response = await fetch(`${API_BASE}/v1/facts`, {
+                    headers: getAuthHeaders()
+                });
+                const result = await response.json();
+                showResult('factResult', 'All Facts', result);
+            } catch (error) {
+                showError('factResult', error.message);
+            }
+        }
+
+        async function createLinkedInProfile() {
+            const fullName = document.getElementById('profileFullName').value;
+            const headline = document.getElementById('profileHeadline').value;
+            const company = document.getElementById('profileCompany').value;
+            const location = document.getElementById('profileLocation').value;
+            const industry = document.getElementById('profileIndustry').value;
+            const profileUrl = document.getElementById('profileUrl').value;
+
+            if (!fullName || !headline || !company || !location || !profileUrl) {
+                showError('linkedinProfileResult', 'Please fill in all required fields (Full Name, Headline, Company, Location, Profile URL)');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/profiles`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...getAuthHeaders()
+                    },
+                    body: JSON.stringify({
+                        fullName: fullName,
+                        headline: headline,
+                        company: company,
+                        location: location,
+                        industry: industry,
+                        profileUrl: profileUrl,
+                        xmlContent: `<linkedinProfile><fullName>${fullName}</fullName><headline>${headline}</headline><company>${company}</company><location>${location}</location><industry>${industry}</industry><profileUrl>${profileUrl}</profileUrl></linkedinProfile>`
+                    })
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showResult('linkedinProfileResult', 'LinkedIn Profile Created Successfully', result);
+                } else {
+                    const errorData = await response.json();
+                    showError('linkedinProfileResult', `Failed to create profile: ${errorData.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                showError('linkedinProfileResult', error.message);
+            }
+        }
+
+        async function getAllLinkedInProfiles() {
+            try {
+                const response = await fetch(`${API_BASE}/v1/profiles`, {
+                    headers: getAuthHeaders()
+                });
+                const result = await response.json();
+                showResult('linkedinProfileResult', 'All LinkedIn Profiles', result);
+            } catch (error) {
+                showError('linkedinProfileResult', error.message);
+            }
+        }
+        
+        function getAuthHeaders() {
+            return authToken ? { 'Authorization': `Bearer ${authToken}` } : {};
+        }
+        
+        function showResult(elementId, title, data) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `
+                <h4>✅ ${title}</h4>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+            element.style.display = 'block';
+        }
+        
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `
+                <h4>❌ Error</h4>
+                <p>${message}</p>
+            `;
+            element.style.display = 'block';
+        }
+    </script>
+</body>
+</html> 
