@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <mat-toolbar color="primary" class="dashboard-header">
+    <span>🚀 LinkedIn Sales Navigator - API Testing Dashboard</span>
+    <span class="spacer"></span>
+    <span>Welcome, {{ username }}</span>
+    <button mat-icon-button (click)="logout()" matTooltip="Logout">
+      <mat-icon>exit_to_app</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <div class="dashboard-content">
+    <!-- LinkedIn Profile Management -->
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>💼 LinkedIn Profile Management</mat-card-title>
+        <mat-card-subtitle>Create, manage, and search LinkedIn profiles</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-profile-management></app-profile-management>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- XML Validation Testing -->
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>📄 XML Validation Testing</mat-card-title>
+        <mat-card-subtitle>Validate XML against XSD, RNG, and JAXB schemas</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-xml-validation></app-xml-validation>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- SOAP Service Testing -->
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>🔌 SOAP Service Testing</mat-card-title>
+        <mat-card-subtitle>Search LinkedIn profiles using XPath expressions</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-soap-testing></app-soap-testing>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Temperature Service Testing -->
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>🌡️ Temperature Service Testing</mat-card-title>
+        <mat-card-subtitle>Get real-time weather data from DHMZ</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-temperature-testing></app-temperature-testing>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Fact Management Testing -->
+    <mat-card class="dashboard-card">
+      <mat-card-header>
+        <mat-card-title>📚 Fact Management Testing</mat-card-title>
+        <mat-card-subtitle>Create and manage facts from Uselessfacts API</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-fact-management></app-fact-management>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

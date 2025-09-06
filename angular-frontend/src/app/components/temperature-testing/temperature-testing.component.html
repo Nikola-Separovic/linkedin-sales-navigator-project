@@ -1,0 +1,60 @@
+<div class="temperature-testing">
+  <div class="temperature-form">
+    <h3>DHMZ Weather Service</h3>
+    
+    <form [formGroup]="temperatureForm" (ngSubmit)="getTemperature()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>City Name</mat-label>
+        <input 
+          matInput 
+          formControlName="cityName" 
+          placeholder="Enter city name (e.g., Zagreb, Split, Rijeka)">
+        <mat-error *ngIf="temperatureForm.get('cityName')?.hasError('required')">
+          City name is required
+        </mat-error>
+      </mat-form-field>
+      
+      <div class="form-actions">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          [disabled]="!temperatureForm.valid || loading">
+          <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+          {{ loading ? 'Fetching...' : 'Get Temperature' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Temperature Results -->
+  <div class="temperature-results" *ngIf="temperatureResult">
+    <h3>Temperature Data</h3>
+    
+    <mat-card class="result-summary">
+      <mat-card-content>
+        <p><strong>Service Type:</strong> {{ temperatureResult.serviceType }}</p>
+        <p><strong>City:</strong> {{ temperatureResult.city }}</p>
+        <p><strong>Cities Found:</strong> {{ temperatureResult.resultCount }}</p>
+        <p><strong>Timestamp:</strong> {{ temperatureResult.timestamp | date:'medium' }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- City Temperatures -->
+    <div class="cities-grid" *ngIf="temperatureResult.matchingCities && temperatureResult.matchingCities.length > 0">
+      <h4>Matching Cities</h4>
+      <div class="cities-list">
+        <mat-card *ngFor="let city of temperatureResult.matchingCities" class="city-card">
+          <mat-card-header>
+            <mat-card-title>{{ city.cityName }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Temperature:</strong> {{ city.temperature }}</p>
+            <p><strong>Humidity:</strong> {{ city.humidity }}</p>
+            <p><strong>Description:</strong> {{ city.description }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+.temperature-testing {
+  .temperature-form {
+    margin-bottom: 32px;
+    
+    h3 {
+      color: #0077b5;
+      margin-bottom: 20px;
+    }
+    
+    .form-actions {
+      margin-top: 20px;
+    }
+  }
+  
+  .temperature-results {
+    h3 {
+      color: #0077b5;
+      margin-bottom: 20px;
+    }
+    
+    .result-summary {
+      margin-bottom: 20px;
+      
+      .mat-card-content p {
+        margin: 8px 0;
+      }
+    }
+    
+    .cities-grid {
+      h4 {
+        color: #0077b5;
+        margin-bottom: 16px;
+      }
+      
+      .cities-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      
+      .city-card {
+        .mat-card-header {
+          margin-bottom: 12px;
+        }
+        
+        .mat-card-content p {
+          margin: 8px 0;
+        }
+      }
+    }
+  }
+}
+
+.full-width {
+  width: 100%;
+}

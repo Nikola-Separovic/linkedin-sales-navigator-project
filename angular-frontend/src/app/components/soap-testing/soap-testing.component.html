@@ -1,0 +1,75 @@
+<div class="soap-testing">
+  <div class="search-form">
+    <h3>SOAP XPath Search</h3>
+    
+    <form [formGroup]="searchForm" (ngSubmit)="searchProfiles()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Search Term</mat-label>
+        <input 
+          matInput 
+          formControlName="searchTerm" 
+          placeholder="Enter search term (e.g., engineer, developer, manager)">
+        <mat-error *ngIf="searchForm.get('searchTerm')?.hasError('required')">
+          Search term is required
+        </mat-error>
+      </mat-form-field>
+      
+      <div class="form-actions">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          [disabled]="!searchForm.valid || loading">
+          <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+          {{ loading ? 'Searching...' : 'Search Profiles' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search Results -->
+  <div class="search-results" *ngIf="searchResult">
+    <h3>Search Results</h3>
+    
+    <mat-card class="result-summary">
+      <mat-card-content>
+        <p><strong>Service Type:</strong> {{ searchResult.serviceType }}</p>
+        <p><strong>Search Term:</strong> {{ searchResult.searchTerm }}</p>
+        <p><strong>Results Found:</strong> {{ searchResult.resultCount }}</p>
+        <p><strong>Timestamp:</strong> {{ searchResult.timestamp | date:'medium' }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Generated XML -->
+    <mat-card class="xml-section">
+      <mat-card-header>
+        <mat-card-title>Generated XML</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <pre class="xml-content">{{ searchResult.xmlGenerated }}</pre>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Search Results -->
+    <div class="profiles-results" *ngIf="searchResult.results && searchResult.results.length > 0">
+      <h4>Matching Profiles</h4>
+      <div class="profiles-grid">
+        <mat-card *ngFor="let profile of searchResult.results" class="profile-card">
+          <mat-card-header>
+            <mat-card-title>{{ profile.fullName }}</mat-card-title>
+            <mat-card-subtitle>{{ profile.headline }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Company:</strong> {{ profile.company }}</p>
+            <p><strong>Location:</strong> {{ profile.location }}</p>
+            <p *ngIf="profile.industry"><strong>Industry:</strong> {{ profile.industry }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <div *ngIf="searchResult.resultCount === 0" class="no-results">
+      <p>No profiles found matching "{{ searchResult.searchTerm }}". Try creating some profiles first!</p>
+    </div>
+  </div>
+</div>

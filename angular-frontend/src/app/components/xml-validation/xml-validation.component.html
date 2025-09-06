@@ -1,0 +1,103 @@
+<div class="xml-validation">
+  <div class="validation-form">
+    <h3>📄 XML Validation Testing</h3>
+    <p>Validate XML against XSD, RNG, and JAXB schemas</p>
+    
+    <mat-form-field class="full-width">
+      <mat-label>XML Content for Validation</mat-label>
+      <textarea matInput 
+                [(ngModel)]="xmlContent" 
+                placeholder="Enter XML content to validate..."
+                rows="8"></textarea>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button 
+              color="primary" 
+              (click)="validateXml('XSD')"
+              [disabled]="!xmlContent">
+        <mat-icon>check_circle</mat-icon>
+        Validate with XSD
+      </button>
+      
+      <button mat-raised-button 
+              color="accent" 
+              (click)="validateXml('RNG')"
+              [disabled]="!xmlContent">
+        <mat-icon>verified</mat-icon>
+        Validate with RNG
+      </button>
+      
+      <button mat-raised-button 
+              color="warn" 
+              (click)="validateXml('JAXB')"
+              [disabled]="!xmlContent">
+        <mat-icon>code</mat-icon>
+        Validate with JAXB
+      </button>
+    </div>
+  </div>
+
+  <div class="validation-results" *ngIf="validationResults.length > 0">
+    <h3>Validation Results</h3>
+    
+    <div class="results-grid">
+      <mat-card *ngFor="let result of validationResults" 
+                class="result-card"
+                [class.validation-success]="result.valid"
+                [class.validation-error]="!result.valid">
+        <mat-card-header>
+          <mat-card-title>
+            {{ result.validationType }} Validation
+          </mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p><strong>Status:</strong> {{ result.valid ? 'Valid' : 'Invalid' }}</p>
+          <p><strong>Message:</strong> {{ result.message }}</p>
+          
+          <div *ngIf="result.errors && result.errors.length > 0">
+            <strong>Errors:</strong>
+            <ul>
+              <li *ngFor="let error of result.errors">{{ error }}</li>
+            </ul>
+          </div>
+          
+          <div *ngIf="result.info && result.info.length > 0">
+            <strong>Info:</strong>
+            <ul>
+              <li *ngFor="let info of result.info">{{ info }}</li>
+            </ul>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div class="wsdl-section">
+    <h3>🔗 WSDL Service Description</h3>
+    <p>Access the WSDL file for SOAP service description</p>
+    
+    <div class="form-actions">
+      <button mat-raised-button 
+              color="primary" 
+              (click)="getWSDL()">
+        <mat-icon>download</mat-icon>
+        Get WSDL
+      </button>
+      
+                    <a mat-raised-button 
+                 color="accent" 
+                 href="http://localhost:8080/api/v1/validation/wsdl" 
+                 target="_blank">
+        <mat-icon>open_in_new</mat-icon>
+        View WSDL Online
+      </a>
+    </div>
+    
+    <div *ngIf="wsdlContent" class="wsdl-content">
+      <h4>WSDL Content:</h4>
+      <pre>{{ wsdlContent }}</pre>
+    </div>
+  </div>
+</div>

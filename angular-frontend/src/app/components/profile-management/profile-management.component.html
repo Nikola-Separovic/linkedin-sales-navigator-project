@@ -1,0 +1,140 @@
+<div class="profile-management">
+  <!-- Profile Creation/Edit Form -->
+  <div class="form-section">
+    <h3>{{ isEditMode ? 'Edit LinkedIn Profile' : 'Create New LinkedIn Profile' }}</h3>
+    
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name *</mat-label>
+          <input matInput formControlName="fullName" placeholder="Enter full name">
+          <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">
+            Full name is required
+          </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Headline *</mat-label>
+          <input matInput formControlName="headline" placeholder="Enter headline">
+          <mat-error *ngIf="profileForm.get('headline')?.hasError('required')">
+            Headline is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Company *</mat-label>
+          <input matInput formControlName="company" placeholder="Enter company">
+          <mat-error *ngIf="profileForm.get('company')?.hasError('required')">
+            Company is required
+          </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Location *</mat-label>
+          <input matInput formControlName="location" placeholder="Enter location">
+          <mat-error *ngIf="profileForm.get('location')?.hasError('required')">
+            Location is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Industry</mat-label>
+          <input matInput formControlName="industry" placeholder="Enter industry">
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Profile URL *</mat-label>
+          <input matInput formControlName="profileUrl" placeholder="https://linkedin.com/in/...">
+          <mat-error *ngIf="profileForm.get('profileUrl')?.hasError('required')">
+            Profile URL is required
+          </mat-error>
+          <mat-error *ngIf="profileForm.get('profileUrl')?.hasError('pattern')">
+            Please enter a valid URL
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Validation Type</mat-label>
+          <mat-select [(ngModel)]="selectedValidationType" [ngModelOptions]="{standalone: true}">
+            <mat-option value="basic">Basic (No validation)</mat-option>
+            <mat-option value="xsd">XSD Schema Validation</mat-option>
+            <mat-option value="rng">RelaxNG Validation</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-actions">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          [disabled]="!profileForm.valid || loading">
+          <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+          {{ loading ? (isEditMode ? 'Updating...' : 'Creating...') : (isEditMode ? 'Update Profile' : 'Create Profile') }}
+        </button>
+        
+        <button 
+          mat-button 
+          type="button" 
+          (click)="loadProfiles()" 
+          [disabled]="loading">
+          Refresh Profiles
+        </button>
+        
+        <button 
+          *ngIf="isEditMode"
+          mat-button 
+          type="button" 
+          (click)="cancelEdit()" 
+          [disabled]="loading">
+          Cancel Edit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Profiles List -->
+  <div class="profiles-section">
+    <h3>LinkedIn Profiles ({{ profiles.length }})</h3>
+    
+    <div class="profiles-grid" *ngIf="profiles.length > 0; else noProfiles">
+      <mat-card *ngFor="let profile of profiles" class="profile-card">
+        <mat-card-header>
+          <mat-card-title>{{ profile.fullName }}</mat-card-title>
+          <mat-card-subtitle>{{ profile.headline }}</mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <p><strong>Company:</strong> {{ profile.company }}</p>
+          <p><strong>Location:</strong> {{ profile.location }}</p>
+          <p *ngIf="profile.industry"><strong>Industry:</strong> {{ profile.industry }}</p>
+          <p><strong>Profile URL:</strong> <a [href]="profile.profileUrl" target="_blank">{{ profile.profileUrl }}</a></p>
+          <p *ngIf="profile.validatorType"><strong>Validation:</strong> {{ profile.validatorType }}</p>
+        </mat-card-content>
+        
+        <mat-card-actions>
+          <button mat-button color="primary" (click)="editProfile(profile)">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+          <button mat-button color="warn" (click)="deleteProfile(profile.id!)">
+            <mat-icon>delete</mat-icon>
+            Delete
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+    
+    <ng-template #noProfiles>
+      <div class="no-profiles">
+        <p>No profiles found. Create your first LinkedIn profile above!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

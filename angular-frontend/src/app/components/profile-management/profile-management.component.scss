@@ -1,0 +1,66 @@
+.profile-management {
+  .form-section {
+    margin-bottom: 32px;
+    
+    h3 {
+      color: #0077b5;
+      margin-bottom: 20px;
+    }
+  }
+  
+  .profile-form {
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+      }
+    }
+  }
+  
+  .profiles-section {
+    h3 {
+      color: #0077b5;
+      margin-bottom: 20px;
+    }
+    
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    
+    .profile-card {
+      .mat-card-header {
+        margin-bottom: 12px;
+      }
+      
+      .mat-card-content p {
+        margin: 8px 0;
+      }
+    }
+    
+    .no-profiles {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+  }
+}
+
+.full-width {
+  width: 100%;
+}
