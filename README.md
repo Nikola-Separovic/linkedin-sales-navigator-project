@@ -225,26 +225,8 @@ linkedin-sales-navigator-project/
 4. Push to the branch
 5. Create a Pull Request
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Authors
-
-- **My Project Team** - *Initial work* - [MyProject](https://github.com/myproject)
-
 ## 🙏 Acknowledgments
 
 - LinkedIn Sales Navigator API for data access
 - DHMZ for weather data
 - Spring Boot and Angular communities for excellent frameworks
-
-## 📞 Support
-
-For support and questions:
-- Email: team@myproject.com
-- Issues: [GitHub Issues](https://github.com/myproject/linkedin-sales-navigator/issues)
-
----
-
-**Note**: This project is designed for educational and demonstration purposes. Please ensure compliance with LinkedIn's terms of service when using their data. 
