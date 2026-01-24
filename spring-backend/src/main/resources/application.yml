@@ -3,9 +3,9 @@ spring:
     name: linkedin-sales-navigator-backend
   
   datasource:
-    url: jdbc:postgresql://localhost:5433/linkedin_sales_navigator
-    username: postgres
-    password: postgres
+    url: jdbc:postgresql://localhost:5432/linkedin_sales_navigator
+    username: nikolaseparovic
+    password: 
     driver-class-name: org.postgresql.Driver
   
   jpa:
