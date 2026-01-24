@@ -63,12 +63,15 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "linkedin-sales-navigator:build:development"
+          },
           "configurations": {
             "production": {
-              "browserTarget": "linkedin-sales-navigator:build:production"
+              "buildTarget": "linkedin-sales-navigator:build:production"
             },
             "development": {
-              "browserTarget": "linkedin-sales-navigator:build:development"
+              "buildTarget": "linkedin-sales-navigator:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +79,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "linkedin-sales-navigator:build"
+            "buildTarget": "linkedin-sales-navigator:build"
           }
         },
         "test": {
