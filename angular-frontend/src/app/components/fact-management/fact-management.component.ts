@@ -26,7 +26,8 @@ export interface RandomFactResponse {
 @Component({
   selector: 'app-fact-management',
   templateUrl: './fact-management.component.html',
-  styleUrls: ['./fact-management.component.scss']
+  styleUrls: ['./fact-management.component.scss'],
+  standalone: false
 })
 export class FactManagementComponent {
   factForm: FormGroup;

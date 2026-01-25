@@ -6,7 +6,8 @@ import { LinkedInProfileService, LinkedInProfile, ProfileCreationRequest } from 
 @Component({
   selector: 'app-profile-management',
   templateUrl: './profile-management.component.html',
-  styleUrls: ['./profile-management.component.scss']
+  styleUrls: ['./profile-management.component.scss'],
+  standalone: false
 })
 export class ProfileManagementComponent implements OnInit {
   profileForm: FormGroup;

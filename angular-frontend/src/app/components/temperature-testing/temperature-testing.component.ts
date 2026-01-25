@@ -6,7 +6,8 @@ import { TemperatureService, TemperatureResponse } from '../../services/temperat
 @Component({
   selector: 'app-temperature-testing',
   templateUrl: './temperature-testing.component.html',
-  styleUrls: ['./temperature-testing.component.scss']
+  styleUrls: ['./temperature-testing.component.scss'],
+  standalone: false
 })
 export class TemperatureTestingComponent {
   temperatureForm: FormGroup;

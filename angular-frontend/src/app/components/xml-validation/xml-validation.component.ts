@@ -5,7 +5,8 @@ import { ValidationService } from '../../services/validation.service';
 @Component({
   selector: 'app-xml-validation',
   templateUrl: './xml-validation.component.html',
-  styleUrls: ['./xml-validation.component.scss']
+  styleUrls: ['./xml-validation.component.scss'],
+  standalone: false
 })
 export class XmlValidationComponent {
   xmlContent: string = `<?xml version="1.0" encoding="UTF-8"?>

@@ -6,7 +6,8 @@ import { SoapService, SoapSearchResponse } from '../../services/soap.service';
 @Component({
   selector: 'app-soap-testing',
   templateUrl: './soap-testing.component.html',
-  styleUrls: ['./soap-testing.component.scss']
+  styleUrls: ['./soap-testing.component.scss'],
+  standalone: false
 })
 export class SoapTestingComponent {
   searchForm: FormGroup;
